@@ -8,8 +8,37 @@ use App\Models\User;
 
 class LoginController extends Controller
 {
-    public function register()
+    public function showLogin(): void
     {
+        $this->showForm('login');
+    }
+
+    public function showRegister(): void
+    {
+        $this->showForm('register');
+    }
+
+    public function logout(): void
+    {
+        $this->verifyCsrf('/VNH/newsHub');
+        $_SESSION = [];
+        session_regenerate_id(true);
+        $_SESSION['flash_success'] = 'You have been logged out.';
+        $this->redirect('/VNH/login');
+    }
+
+    private function showForm(string $view): void
+    {
+        if (!empty($_SESSION['user_id'])) {
+            $this->redirect(!empty($_SESSION['is_admin']) ? '/VNH/admin/dashboard' : '/VNH/newsHub');
+        }
+
+        $this->render($view);
+    }
+
+    public function register(): void
+    {
+        $this->verifyCsrf('/VNH/register');
         $name = trim($_POST['name'] ?? '');
         $email = strtolower(trim($_POST['email'] ?? ''));
         $password = $_POST['password'] ?? '';
@@ -18,31 +47,31 @@ class LoginController extends Controller
         if ($name === '' || $email === '' || $password === '') {
             $_SESSION['flash_error'] = 'Name, email, and password are required.';
             header('Location: /VNH/register');
-            return;
+            exit;
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $_SESSION['flash_error'] = 'Enter a valid email address.';
             header('Location: /VNH/register');
-            return;
+            exit;
         }
 
         if ($password !== $passwordConfirmation) {
             $_SESSION['flash_error'] = 'Passwords do not match.';
             header('Location: /VNH/register');
-            return;
+            exit;
         }
 
         if (strlen($password) < 8) {
             $_SESSION['flash_error'] = 'Password must be at least 8 characters.';
             header('Location: /VNH/register');
-            return;
+            exit;
         }
 
         if (User::findByEmail($email) !== null) {
             $_SESSION['flash_error'] = 'An account with this email already exists.';
             header('Location: /VNH/register');
-            return;
+            exit;
         }
 
         $user = new User([
@@ -79,7 +108,7 @@ class LoginController extends Controller
 
             $_SESSION['flash_error'] = 'Registration failed.';
             header('Location: /VNH/register');
-            return;
+            exit;
         }
 
         $_SESSION['flash_success'] = 'Registration successful. Please log in.';
@@ -89,13 +118,14 @@ class LoginController extends Controller
 
     public function login(): void
     {
+        $this->verifyCsrf('/VNH/login');
         $email = strtolower(trim($_POST['email'] ?? ''));
         $password = $_POST['password'] ?? '';
 
         if ($email === '' || $password === '') {
             $_SESSION['flash_error'] = 'Email and password are required.';
             header('Location: /VNH/login');
-            return;
+            exit;
         }
 
         $user = User::findByEmail($email);
@@ -107,13 +137,13 @@ class LoginController extends Controller
         ) {
             $_SESSION['flash_error'] = 'Invalid email or password.';
             header('Location: /VNH/login');
-            return;
+            exit;
         }
 
         if (!$user->isActive()) {
             $_SESSION['flash_error'] = 'This account is inactive.';
             header('Location: /VNH/login');
-            return;
+            exit;
         }
 
         session_regenerate_id(true);
@@ -122,7 +152,7 @@ class LoginController extends Controller
         $_SESSION['is_admin'] = $user->isAdmin();
 
         $_SESSION['flash_success'] = 'Welcome, ' . $user->name . '!';
-        header('Location: ' . ($user->isAdmin() ? '/VNH/admin/dashboard' : '/VNH/newshub'));
+        header('Location: ' . ($user->isAdmin() ? '/VNH/admin/dashboard' : '/VNH/newsHub'));
         exit;
     }
 }

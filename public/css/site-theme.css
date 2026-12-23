@@ -550,3 +550,6 @@ body > footer .footer-policy-section h4 {
         grid-template-columns: 1fr;
     }
 }
+
+.logout-form button { padding: .4rem .9rem; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: #fff; cursor: pointer; }
+.flash { margin: 0; padding: .8rem 1rem; background: #f3e8ee; text-align: center; }

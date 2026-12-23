@@ -44,6 +44,11 @@ CREATE TABLE IF NOT EXISTS users (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
 SQL);
 
+    $isAdminColumn = $pdo->query("SHOW COLUMNS FROM users LIKE 'is_admin'")->fetch();
+    if ($isAdminColumn === false) {
+        $pdo->exec('ALTER TABLE users ADD COLUMN is_admin TINYINT(1) NOT NULL DEFAULT 0');
+    }
+
     $pdo->exec(<<<SQL
 CREATE TABLE IF NOT EXISTS fans (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

@@ -35,6 +35,12 @@ class News extends Model
         'tags' => 'array',
     ];
 
+    // Older rows hold a full path or URL, new uploads hold only the file name
+    public static function imageUrl(string $image): string
+    {
+        return str_contains($image, '/') ? $image : '/VNH/public/uploads/pictures/' . $image;
+    }
+
     public static function getStatuses(): array
     {
         return [

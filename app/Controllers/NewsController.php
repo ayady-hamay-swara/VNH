@@ -9,6 +9,8 @@ use Throwable;
 
 class NewsController extends Controller
 {
+    private const IMAGE_DIR = BASE_PATH . '/public/uploads/pictures';
+
     public function index(): void
     {
         $articles = News::latest(30);
@@ -40,6 +42,12 @@ class NewsController extends Controller
     public function store(): void
     {
         $admin = $this->requireAdmin();
+
+        // PHP empties $_POST when the request is bigger than post_max_size
+        if (empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+            $this->fail('The image is too large. The limit is 2 MB.');
+        }
+
         $postedToken = (string) ($_POST['csrf_token'] ?? '');
         $sessionToken = (string) ($_SESSION['csrf_token'] ?? '');
 
@@ -53,7 +61,6 @@ class NewsController extends Controller
         $title = trim((string) ($_POST['title'] ?? ''));
         $excerpt = trim((string) ($_POST['excerpt'] ?? ''));
         $body = trim((string) ($_POST['article'] ?? ''));
-        $image = trim((string) ($_POST['featured_image'] ?? ''));
         $status = (string) ($_POST['status'] ?? 'draft');
 
         if ($title === '' || \strlen($title) > 255 || $body === '') {
@@ -66,11 +73,7 @@ class NewsController extends Controller
             $status = 'draft';
         }
 
-        if ($image !== '' && !$this->isAllowedImageUrl($image)) {
-            $_SESSION['flash_error'] = 'Use an HTTPS image URL or a path under /VNH/public/uploads/.';
-            header('Location: /VNH/admin/news/create');
-            exit;
-        }
+        $image = $this->storeImage($_FILES['featured_image'] ?? null);
 
         try {
             $adminAttributes = $admin->toArray();
@@ -82,17 +85,19 @@ class NewsController extends Controller
                 'author' => (string) (($adminAttributes['name'] ?? '') ?: 'Aston Villa News'),
                 'author_id' => $adminId,
                 'user_id' => $adminId,
-                'featured_image' => $image !== '' ? $image : null,
+                'featured_image' => $image,
                 'status' => $status,
             ]);
         } catch (Throwable $exception) {
+            if ($image !== null) {
+                unlink(self::IMAGE_DIR . '/' . $image);
+            }
             error_log('News article save failed: ' . $exception->getMessage());
             $_SESSION['flash_error'] = 'The article could not be saved. Please try again.';
             header('Location: /VNH/admin/news/create');
             exit;
         }
 
-        unset($_SESSION['csrf_token']);
         $_SESSION['flash_success'] = $status === 'published'
             ? 'Article published successfully.'
             : 'Draft saved successfully.';
@@ -117,32 +122,45 @@ class NewsController extends Controller
         ]);
     }
 
-    private function requireAdmin(): User
+    /**
+     * Saves the upload under a generated name and returns that name (null if no file was chosen).
+     */
+    private function storeImage(?array $file): ?string
     {
-        if (empty($_SESSION['user_id'])) {
-            $_SESSION['flash_error'] = 'Please sign in first.';
-            header('Location: /VNH/login');
-            exit;
+        $error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
+
+        if ($error === UPLOAD_ERR_NO_FILE) {
+            return null;
         }
 
-        $user = User::find((int) $_SESSION['user_id']);
-        if ($user === null || !$user->isActive() || !$user->isAdmin()) {
-            unset($_SESSION['user_id'], $_SESSION['user_name'], $_SESSION['is_admin']);
-            $_SESSION['flash_error'] = 'Administrator access is required.';
-            header('Location: /VNH/login');
-            exit;
+        if ($error !== UPLOAD_ERR_OK || $file['size'] > 2 * 1024 * 1024) {
+            $this->fail('The image could not be uploaded. The limit is 2 MB.');
         }
 
-        return $user;
+        // Check the real content, never the name or type sent by the browser
+        $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+
+        if (!isset($types[$mime]) || getimagesize($file['tmp_name']) === false) {
+            $this->fail('Choose a JPG, PNG, WebP or GIF image.');
+        }
+
+        $name = date('Ymd_His') . '_' . bin2hex(random_bytes(8)) . '.' . $types[$mime];
+
+        if (!is_dir(self::IMAGE_DIR) && !mkdir(self::IMAGE_DIR, 0755, true)) {
+            $this->fail('The upload folder could not be created.');
+        }
+
+        if (!move_uploaded_file($file['tmp_name'], self::IMAGE_DIR . '/' . $name)) {
+            $this->fail('The image could not be saved.');
+        }
+
+        return $name;
     }
 
-    private function isAllowedImageUrl(string $image): bool
+    private function fail(string $message): never
     {
-        if (filter_var($image, FILTER_VALIDATE_URL)) {
-            return parse_url($image, PHP_URL_SCHEME) === 'https';
-        }
-
-        return preg_match('#^/VNH/public/uploads/[A-Za-z0-9_./-]+$#', $image) === 1
-            && !str_contains($image, '..');
+        $_SESSION['flash_error'] = $message;
+        $this->redirect('/VNH/admin/news/create');
     }
 }

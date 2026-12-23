@@ -38,7 +38,7 @@ $articleBlocks = preg_split('/\R{2,}/u', trim((string) ($article['article'] ?? '
         <h1><?= $escape($article['title']) ?></h1>
         <p class="news-article-card__meta">By <?= $escape($article['author'] ?: 'Aston Villa News') ?><?= $publishedDate !== '' ? ' · ' . $escape($publishedDate) : '' ?></p>
         <?php if (!empty($article['featured_image'])): ?>
-            <img class="news-article-card__image" src="<?= $escape($article['featured_image']) ?>" alt="<?= $escape($article['title']) ?>" fetchpriority="high">
+            <img class="news-article-card__image" src="<?= $escape(\App\Models\News::imageUrl($article['featured_image'])) ?>" alt="<?= $escape($article['title']) ?>" fetchpriority="high">
         <?php endif; ?>
         <?php if (!empty($article['excerpt'])): ?>
             <p class="news-article-card__lead"><?= $escape($article['excerpt']) ?></p>

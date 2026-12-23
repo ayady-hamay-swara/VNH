@@ -69,6 +69,17 @@ abstract class Model
         return $result;
     }
 
+    /**
+     * Values ready for PDO: booleans become 1/0, because PDO sends false as ''.
+     */
+    protected function databaseAttributes(): array
+    {
+        return array_map(
+            fn($value) => is_bool($value) ? (int) $value : $value,
+            $this->attributes
+        );
+    }
+
     protected function castAttribute(string $key, $value)
     {
         if (!isset($this->casts[$key])) {
@@ -95,7 +106,7 @@ abstract class Model
 
     protected function insert(): bool
     {
-        $attributes = $this->toArray();
+        $attributes = $this->databaseAttributes();
         unset($attributes['id']);
 
         $columns = implode(', ', array_keys($attributes));
@@ -115,7 +126,7 @@ abstract class Model
 
     protected function update(): bool
     {
-        $attributes = $this->toArray();
+        $attributes = $this->databaseAttributes();
         $id = $attributes['id'];
         unset($attributes['id']);
 

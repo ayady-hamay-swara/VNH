@@ -10,6 +10,10 @@ class HomeController extends Controller
     {
         $this->render('index');
     }
+    public function newsHub(): void
+    {
+        $this->render('newsHub');
+    }
     public function news()
     {
         $this->render('news');

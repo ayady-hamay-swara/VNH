@@ -39,11 +39,14 @@
       <option value="ku">Kurdish</option>
     </select>
 
+    <?php if (empty($_SESSION['user_id'])): ?>
     <a class="login-link" href="/VNH/login">
       <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
       <span class="sr-only" data-i18n="nav_login">Login</span>
     </a>
+    <?php else: include BASE_PATH . '/app/Views/partials/logout.php'; endif; ?>
   </header>
+  <?php include BASE_PATH . '/app/Views/partials/flash.php'; ?>
 
   <div id="root"></div>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>

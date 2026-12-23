@@ -31,7 +31,7 @@ $csrfToken = $csrfToken ?? '';
             <?php unset($_SESSION['flash_success']); ?>
         <?php endif; ?>
 
-        <form class="admin-news-form" method="post" action="/VNH/admin/news">
+        <form class="admin-news-form" method="post" action="/VNH/admin/news" enctype="multipart/form-data">
             <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
             <label for="news-title">Headline</label>
             <input id="news-title" name="title" type="text" maxlength="255" required>
@@ -42,8 +42,8 @@ $csrfToken = $csrfToken ?? '';
             <label for="news-article">Article text</label>
             <textarea id="news-article" name="article" rows="14" required></textarea>
 
-            <label for="news-image">Featured image URL or public uploads path <span>(optional)</span></label>
-            <input id="news-image" name="featured_image" type="text" placeholder="/VNH/public/uploads/pictures/1.jpg">
+            <label for="news-image">Featured image <span>(optional, max 2 MB)</span></label>
+            <input id="news-image" name="featured_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
 
             <label for="news-status">Publishing status</label>
             <select id="news-status" name="status">

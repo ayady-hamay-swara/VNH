@@ -16,6 +16,7 @@ require BASE_PATH . '/vendor/autoload.php';
 
 // Start session
 session_start();
+$_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
 
 // Set default timezone
 date_default_timezone_set('UTC');

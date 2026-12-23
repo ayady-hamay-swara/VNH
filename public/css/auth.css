@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: #f8f5f7; font-family: system-ui, sans-serif; }
+.auth-card { width: min(100%, 400px); padding: 2rem; background: #fff; border-top: 6px solid rgb(72 0 36); border-radius: 12px; box-shadow: 0 8px 30px rgb(72 0 36 / .12); }
+.auth-card h1 { margin-top: 0; color: rgb(72 0 36); }
+.auth-card label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+.auth-card input:not([type=checkbox]) { width: 100%; padding: .7rem; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+.auth-card .show-password { font-weight: 400; }
+.auth-card button { width: 100%; margin-top: 1rem; padding: .8rem; border: 0; border-radius: 8px; background: rgb(72 0 36); color: #fff; font: inherit; cursor: pointer; }
+.auth-card a { color: #7a244d; }
+.flash { padding: .7rem; border-radius: 8px; }
+.flash--error { background: #fdecec; color: #a81e1e; }
+.flash--success { background: #eaf6ec; color: #1d6b2f; }

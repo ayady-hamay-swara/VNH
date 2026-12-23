@@ -55,7 +55,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                 <article class="news-card">
                     <?php if (!empty($article['featured_image'])): ?>
                         <a class="news-card__image-link" href="/VNH/news/<?= rawurlencode((string) $article['slug']) ?>" aria-label="Read: <?= $escape($article['title']) ?>">
-                            <img class="news-card__image" src="<?= $escape($article['featured_image']) ?>" alt="<?= $escape($article['title']) ?>" loading="lazy">
+                            <img class="news-card__image" src="<?= $escape(\App\Models\News::imageUrl($article['featured_image'])) ?>" alt="<?= $escape($article['title']) ?>" loading="lazy">
                         </a>
                     <?php endif; ?>
                     <div class="news-card__content">
