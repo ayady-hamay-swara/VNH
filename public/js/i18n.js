@@ -13,6 +13,11 @@ const translations = {
     nav_blog: "Blog",
     nav_contact: "Contact",
     nav_all_categories: "All Categories",
+    nav_news_hub: "News Hub",
+    nav_fixtures: "Fixtures",
+    nav_results: "Results",
+    nav_fans: "Fans",
+    nav_login: "Login",
 
     // why choose us
     why_title: "Why Choose us",
@@ -100,6 +105,11 @@ Our goal is to offer the best products with high quality at reasonable prices.`,
     nav_blog: "بڵۆگ",
     nav_contact: "پەیوەندی",
     nav_all_categories: "هەموو بەشەکان",
+    nav_news_hub: "هەواڵەکان",
+    nav_fixtures: "یارییەکان",
+    nav_results: "ئەنجامەکان",
+    nav_fans: "هاندەران",
+    nav_login: "چوونەژوورەوە",
 
     // why choose us
     why_title: "بۆچی ئێمە هەڵبژێریت؟",

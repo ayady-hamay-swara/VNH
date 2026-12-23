@@ -13,18 +13,20 @@ const ITEMS = [
   {
     id: 1,
     image:
-      "/galaxy.webp",
+      "/VNH/public/uploads/pictures/1.jpg",
     thumb:
-      "/galaxy-thumb.jpg",
-    alt: "galaxy s26 ultra ",
+      "/VNH/public/uploads/pictures/1.jpg",
+    title: "Aston Villa's latest win against Chelsea",
+    alt: "Aston Villa players after their latest win against Chelsea",
   },
   {
     id: 2,
     image:
-      "/iPhone17.webp",
+      "/VNH/public/uploads/pictures/2.png",
     thumb:
-      "/iPhone17-thumb.webp",
-    alt: "iphone 17 pro max",
+      "/VNH/public/uploads/pictures/2.png",
+    title: "Unai Emery extends his Aston Villa contract",
+    alt: "Unai Emery, Aston Villa manager",
   },
  
 ]
@@ -319,12 +321,34 @@ function MorphCanvas() {
   return <canvas ref={canvasRef} className="canvas" aria-hidden="true" />
 }
 
-function MorphGallery() {
+function HeroCaption() {
+  const { activeIndex, galleryItems } = useGallery()
+  const activeItem = galleryItems[activeIndex]
+
   return (
-    <div className="root">
+    <p className="hero-caption" aria-live="polite">
+      {activeItem?.title ?? activeItem?.alt ?? "Latest Aston Villa news"}
+    </p>
+  )
+}
+
+function MorphGallery() {
+  const galleryRef = useRef(null)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      galleryRef.current?.querySelector(".navNext")?.click()
+    }, 5000)
+
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return (
+    <div className="root" ref={galleryRef}>
       <Gallery items={ITEMS} loop>
         <div className="stage">
           <MorphCanvas />
+          <HeroCaption />
 
           <GalleryNav direction={0} className="navPrev">
             <svg

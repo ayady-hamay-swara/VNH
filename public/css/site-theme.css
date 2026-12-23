@@ -1,0 +1,36 @@
+:root {
+    --primary-500: 72 0 36;
+    --tw-bg-opacity: 1;
+    --red: #CC2A2A;
+    --red-dark: #A81E1E;
+    --red-light: #E83535;
+    --off-white: #f7f7f5;
+}
+
+.site-header,
+.site-header nav,
+body > footer {
+    background-color: rgb(var(--primary-500, 72 0 36) / var(--tw-bg-opacity, 1)) !important;
+}
+
+body > footer {
+    color: #fff;
+}
+
+body > footer a {
+    color: inherit;
+}
+
+.partners {
+    background-color: #300018 !important;
+    color: #fff;
+}
+
+.partners h2,
+.partners .partner-logo {
+    color: #fff !important;
+}
+
+.partners .partner-logo {
+    opacity: 1;
+}
