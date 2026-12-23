@@ -1,0 +1,119 @@
+<?php
+
+namespace App\Models;
+
+use App\Model;
+use App\QueryBuilder;
+
+class News extends Model
+{
+    protected string $table = 'news';
+
+    protected array $fillable = [
+        'title',
+        'slug',
+        'excerpt',
+        'article',
+        'author',
+        'author_id',
+        'tags',
+        'featured_image',
+        'user_id',
+        'category_id',
+        'status',
+        'published_at',
+        'views',
+    ];
+
+    protected array $hidden = [];
+
+    protected array $casts = [
+        'views' => 'integer',
+        'published_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'tags' => 'array',
+    ];
+
+    public static function getStatuses(): array
+    {
+        return [
+            'draft' => 'Draft',
+            'published' => 'Published',
+            'archived' => 'Archived',
+        ];
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->status === 'published';
+    }
+
+    public function isDraft(): bool
+    {
+        return $this->status === 'draft';
+    }
+
+    public function getStatusLabel(): string
+    {
+        return self::getStatuses()[$this->status] ?? $this->status;
+    }
+
+    public function user(): ?User
+    {
+        return User::find($this->user_id);
+    }
+
+    public function category(): ?Category
+    {
+        return Category::find($this->category_id);
+    }
+
+    public static function published(): QueryBuilder
+    {
+        return static::query()
+            ->where('status', 'published')
+            ->where('published_at', '<=', date('Y-m-d H:i:s'))
+            ->orderBy('published_at', 'desc');
+    }
+
+    public static function latest(int $limit = 10): array
+    {
+        return static::published()->limit($limit)->get();
+    }
+
+    public function incrementViews(): bool
+    {
+        $this->views++;
+        return $this->save();
+    }
+
+    public function generateSlug(): string
+    {
+        $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $this->title)));
+        $slug = preg_replace('/-+/', '-', $slug);
+        $slug = trim($slug, '-');
+
+        $originalSlug = $slug;
+        $counter = 1;
+
+        while (static::where('slug', $slug)->exists()) {
+            $slug = $originalSlug . '-' . $counter++;
+        }
+
+        return $slug;
+    }
+
+    public function save(): bool
+    {
+        if (empty($this->slug)) {
+            $this->slug = $this->generateSlug();
+        }
+
+        if (empty($this->published_at) && $this->status === 'published') {
+            $this->published_at = date('Y-m-d H:i:s');
+        }
+
+        return parent::save();
+    }
+}

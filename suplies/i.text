@@ -1,0 +1,35 @@
+<div id="root"></div>
+    <script type="module" src="https://esm.sh/@babel/standalone"></script>
+    <script type="text/babel" data-type="module" src="nav.js"></script>
+
+
+
+
+
+
+    <!-- HERO -->
+  <section class="hero">
+    <div class="hero-plus">+</div>
+    <div class="hero-content">
+      <p class="hero-subtitle">Mega Discount on Mobile app</p>
+      <h1 class="hero-title">
+        GREAT DEAL<br>
+        <span>$699</span> ONLY
+      </h1>
+    </div>
+    <div class="hero-phones">
+      <div class="phone-mockup">
+        <div class="phone-cam"><span></span><span></span></div>
+      </div>
+      <div class="phone-mockup main">
+        <div class="phone-cam"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>

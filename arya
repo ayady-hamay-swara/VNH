@@ -1,0 +1,15 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Arya CLI Entry Point
+ * Usage: php arya <command> [arguments]
+ */
+
+require_once __DIR__ . '/core/Autoloader.php';
+require_once __DIR__ . '/config.php';
+
+use Core\Console\Kernel;
+
+$kernel = new Kernel();
+$kernel->handle($argv);

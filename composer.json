@@ -1,0 +1,16 @@
+{
+    "name": "os/vnh",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Core\\": "core/"
+        }
+    },
+    "authors": [
+        {
+            "name": "ayady-hamay-swara",
+            "email": "245876666+ayady-hamay-swara@users.noreply.github.com"
+        }
+    ],
+    "require": {}
+}
