@@ -18,6 +18,13 @@ const translations = {
     nav_results: "Results",
     nav_fans: "Fans",
     nav_login: "Login",
+    fixtures_title: "Fixtures",
+    fixtures_placeholder: "Upcoming Aston Villa fixtures will appear here when the football API is connected.",
+    results_title: "Results",
+    results_placeholder: "Recent match results will appear here when the football API is connected.",
+    fans_title: "For the fans",
+    fans_placeholder: "Join the fan community to follow club news and share your support.",
+    fans_register: "Create a fan account",
 
     // why choose us
     why_title: "Why Choose us",
@@ -110,6 +117,13 @@ Our goal is to offer the best products with high quality at reasonable prices.`,
     nav_results: "ئەنجامەکان",
     nav_fans: "هاندەران",
     nav_login: "چوونەژوورەوە",
+    fixtures_title: "یارییەکان",
+    fixtures_placeholder: "یارییە داهاتووەکانی ئاستۆن ڤیلا دوای بەستنەوەی API لێرە دەردەکەون.",
+    results_title: "ئەنجامەکان",
+    results_placeholder: "ئەنجامی یارییەکانی ڕابردوو دوای بەستنەوەی API لێرە دەردەکەون.",
+    fans_title: "بۆ هاندەران",
+    fans_placeholder: "ببە بە ئەندامی کۆمەڵگەی هاندەران بۆ شوێنکەوتنی هەواڵ و پشتگیری لە یانەکە.",
+    fans_register: "هەژماری هاندەر دروست بکە",
 
     // why choose us
     why_title: "بۆچی ئێمە هەڵبژێریت؟",

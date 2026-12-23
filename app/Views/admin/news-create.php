@@ -1,0 +1,59 @@
+<?php
+$escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$csrfToken = $csrfToken ?? '';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish news | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/VNH/public/css/general.css">
+    <link rel="stylesheet" href="/VNH/public/css/site-theme.css">
+</head>
+<body>
+<main class="admin-news-page">
+    <a class="news-back-link" href="/VNH/admin/dashboard">← Admin dashboard</a>
+    <section class="admin-news-panel">
+        <p class="news-page__eyebrow">News management</p>
+        <h1>Write a story</h1>
+        <p>Save this as a draft or publish it to the public Aston Villa news page.</p>
+
+        <?php if (!empty($_SESSION['flash_error'])): ?>
+            <p class="news-flash news-flash--error" role="alert"><?= $escape($_SESSION['flash_error']) ?></p>
+            <?php unset($_SESSION['flash_error']); ?>
+        <?php endif; ?>
+        <?php if (!empty($_SESSION['flash_success'])): ?>
+            <p class="news-flash news-flash--success" role="status"><?= $escape($_SESSION['flash_success']) ?></p>
+            <?php unset($_SESSION['flash_success']); ?>
+        <?php endif; ?>
+
+        <form class="admin-news-form" method="post" action="/VNH/admin/news">
+            <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+            <label for="news-title">Headline</label>
+            <input id="news-title" name="title" type="text" maxlength="255" required>
+
+            <label for="news-excerpt">Summary <span>(optional)</span></label>
+            <textarea id="news-excerpt" name="excerpt" rows="3" maxlength="500"></textarea>
+
+            <label for="news-article">Article text</label>
+            <textarea id="news-article" name="article" rows="14" required></textarea>
+
+            <label for="news-image">Featured image URL or public uploads path <span>(optional)</span></label>
+            <input id="news-image" name="featured_image" type="text" placeholder="/VNH/public/uploads/pictures/1.jpg">
+
+            <label for="news-status">Publishing status</label>
+            <select id="news-status" name="status">
+                <option value="published">Publish now</option>
+                <option value="draft">Save as draft</option>
+            </select>
+
+            <button type="submit">Save news article</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

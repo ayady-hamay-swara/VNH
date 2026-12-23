@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Controller;
+use App\Models\Fan;
 use App\Models\User;
 
 class LoginController extends Controller
@@ -52,7 +53,30 @@ class LoginController extends Controller
         ]);
         $user->setPassword($password);
 
-        if (!$user->save()) {
+        $connection = User::getConnection();
+
+        try {
+            $connection->beginTransaction();
+
+            if (!$user->save()) {
+                throw new \RuntimeException('Could not save user account.');
+            }
+
+            $fan = new Fan([
+                'user_id' => (int) $user->id,
+                'display_name' => $name,
+            ]);
+
+            if (!$fan->save()) {
+                throw new \RuntimeException('Could not create fan profile.');
+            }
+
+            $connection->commit();
+        } catch (\Throwable $exception) {
+            if ($connection->inTransaction()) {
+                $connection->rollBack();
+            }
+
             $_SESSION['flash_error'] = 'Registration failed.';
             header('Location: /VNH/register');
             return;
@@ -63,7 +87,7 @@ class LoginController extends Controller
         exit;
     }
 
-    public function login()
+    public function login(): void
     {
         $email = strtolower(trim($_POST['email'] ?? ''));
         $password = $_POST['password'] ?? '';
@@ -76,7 +100,11 @@ class LoginController extends Controller
 
         $user = User::findByEmail($email);
 
-        if ($user === null || !isset($user->password) || !$user->checkPassword($password)) {
+        if (
+            $user === null
+            || !isset($user->password)
+            || !$user->checkPassword($password)
+        ) {
             $_SESSION['flash_error'] = 'Invalid email or password.';
             header('Location: /VNH/login');
             return;
@@ -94,7 +122,7 @@ class LoginController extends Controller
         $_SESSION['is_admin'] = $user->isAdmin();
 
         $_SESSION['flash_success'] = 'Welcome, ' . $user->name . '!';
-        header('Location: /VNH/newsHub');
+        header('Location: ' . ($user->isAdmin() ? '/VNH/admin/dashboard' : '/VNH/newshub'));
         exit;
     }
 }

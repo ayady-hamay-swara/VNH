@@ -16,7 +16,8 @@ const ITEMS = [
       "/VNH/public/uploads/pictures/1.jpg",
     thumb:
       "/VNH/public/uploads/pictures/1.jpg",
-    title: "Aston Villa's latest win against Chelsea",
+    href: "/VNH/news/villa-success-at-stamford-bridge",
+    title: "Villa success at Stamford Bridge",
     alt: "Aston Villa players after their latest win against Chelsea",
   },
   {
@@ -25,7 +26,8 @@ const ITEMS = [
       "/VNH/public/uploads/pictures/2.png",
     thumb:
       "/VNH/public/uploads/pictures/2.png",
-    title: "Unai Emery extends his Aston Villa contract",
+    href: "/VNH/news/unai-emery-31-villa-milestones",
+    title: "Unai Emery: 31 key stats and milestones",
     alt: "Unai Emery, Aston Villa manager",
   },
  
@@ -301,7 +303,19 @@ function MorphCanvas() {
   const canvasRef = useRef(null)
   const rendererRef = useRef(null)
   const { activeIndex, galleryItems } = useGallery()
+  const activeItem = galleryItems[activeIndex]
   const prevIndexRef = useRef(activeIndex)
+
+  const openStory = () => {
+    if (activeItem?.href) window.location.assign(activeItem.href)
+  }
+
+  const handleStoryKeyDown = (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault()
+      openStory()
+    }
+  }
 
   useEffect(() => {
     const renderer = new MorphRenderer(canvasRef.current)
@@ -318,7 +332,17 @@ function MorphCanvas() {
     }
   }, [activeIndex])
 
-  return <canvas ref={canvasRef} className="canvas" aria-hidden="true" />
+  return (
+    <canvas
+      ref={canvasRef}
+      className="canvas"
+      role="link"
+      tabIndex={activeItem?.href ? 0 : -1}
+      aria-label={activeItem?.title ? `Read story: ${activeItem.title}` : ""}
+      onClick={openStory}
+      onKeyDown={handleStoryKeyDown}
+    />
+  )
 }
 
 function HeroCaption() {
