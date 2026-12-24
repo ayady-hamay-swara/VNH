@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WshaPhone - Mega Discount on Mobile App</title>
+  <title>VNH:the truth to be told </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
@@ -39,18 +39,20 @@
       <option value="ku">Kurdish</option>
     </select>
 
-    <?php if (empty($_SESSION['user_id'])): ?>
     <a class="login-link" href="/VNH/login">
       <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
       <span class="sr-only" data-i18n="nav_login">Login</span>
     </a>
-    <?php else: include BASE_PATH . '/app/Views/partials/logout.php'; endif; ?>
   </header>
+
   <?php include BASE_PATH . '/app/Views/partials/flash.php'; ?>
 
   <div id="root"></div>
+  <script>
+    window.VNH_HERO_ITEMS = <?= json_encode($heroItems ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) ?>;
+  </script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script type="text/babel" data-type="module" src="/VNH/public/js/nav.js?v=20261224-hero-link"></script>
+  <script type="text/babel" data-type="module" src="/VNH/public/js/nav.js?v=20261224-dynamic-news-v3"></script>
 
   <section class="hub-anchor-section" id="fixtures">
     <h2 data-i18n="fixtures_title">Fixtures</h2>
@@ -89,7 +91,7 @@
         <p class="fan-card__role">the reichsmarschal of the fanbase</p>
         <h3 class="fan-card__name">mohammed farwq ali</h3>
         <p class="fan-card__phone">07753475505</p>
-        <p class="fan-card__description"></p>
+        <p class="fan-card__description">a dedicated supporter of the team</p>
       </article>
 
       <article class="fan-card">

@@ -18,6 +18,7 @@ $router->get('/VNH', HomeController::class, 'index');
 $router->get('/VNH/login', LoginController::class, 'showLogin');
 $router->get('/VNH/register', LoginController::class, 'showRegister');
 $router->get('/VNH/newshub', HomeController::class, 'newsHub');
+$router->get('/VNH/newsHub', HomeController::class, 'newsHub');
 $router->post('/VNH/logout', LoginController::class, 'logout');
 $router->get('/VNH/{view}', HomeController::class, 'show');
 $router->post('/VNH/register', LoginController::class, 'register');
