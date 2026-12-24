@@ -96,9 +96,16 @@ class News extends Model
 
     public function generateSlug(): string
     {
-        $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $this->title)));
-        $slug = preg_replace('/-+/', '-', $slug);
-        $slug = trim($slug, '-');
+        $title = (string) ($this->title ?? '');
+        $title = function_exists('mb_strtolower')
+            ? mb_strtolower(trim($title), 'UTF-8')
+            : strtolower(trim($title));
+        $slug = preg_replace('/[^\p{L}\p{N}]+/u', '-', $title);
+        $slug = trim((string) $slug, '-');
+
+        if ($slug === '') {
+            $slug = 'news-' . bin2hex(random_bytes(6));
+        }
 
         $originalSlug = $slug;
         $counter = 1;

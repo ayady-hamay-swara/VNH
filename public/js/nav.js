@@ -9,29 +9,7 @@ import {
 } from "https://esm.sh/@wethegit/react-gallery";
 console.clear();
 
-const ITEMS = [
-  {
-    id: 1,
-    image:
-      "/VNH/public/uploads/pictures/1.jpg",
-    thumb:
-      "/VNH/public/uploads/pictures/1.jpg",
-    href: "/VNH/news/villa-success-at-stamford-bridge",
-    title: "Villa success at Stamford Bridge",
-    alt: "Aston Villa players after their latest win against Chelsea",
-  },
-  {
-    id: 2,
-    image:
-      "/VNH/public/uploads/pictures/2.png",
-    thumb:
-      "/VNH/public/uploads/pictures/2.png",
-    href: "/VNH/news/unai-emery-31-villa-milestones",
-    title: "Unai Emery: 31 key stats and milestones",
-    alt: "Unai Emery, Aston Villa manager",
-  },
- 
-]
+const ITEMS = Array.isArray(window.VNH_HERO_ITEMS) ? window.VNH_HERO_ITEMS : []
 
 const VERT_SRC = `
 attribute vec2 a_position;

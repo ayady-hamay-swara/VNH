@@ -114,6 +114,26 @@ CREATE TABLE IF NOT EXISTS news (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
 SQL);
 
+    $emptySlugRows = $pdo->query("SELECT id FROM news WHERE slug IS NULL OR TRIM(slug) = ''")->fetchAll();
+    $checkSlug = $pdo->prepare('SELECT id FROM news WHERE slug = :slug AND id <> :id LIMIT 1');
+    $updateSlug = $pdo->prepare('UPDATE news SET slug = :slug WHERE id = :id');
+    foreach ($emptySlugRows as $row) {
+        $id = (int) $row['id'];
+        $baseSlug = 'story-' . $id;
+        $slug = $baseSlug;
+        $suffix = 1;
+
+        do {
+            $checkSlug->execute(['slug' => $slug, 'id' => $id]);
+            $slugExists = $checkSlug->fetch() !== false;
+            if ($slugExists) {
+                $slug = $baseSlug . '-' . $suffix++;
+            }
+        } while ($slugExists);
+
+        $updateSlug->execute(['slug' => $slug, 'id' => $id]);
+    }
+
     $pdo->exec(<<<SQL
 CREATE TABLE IF NOT EXISTS tags (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

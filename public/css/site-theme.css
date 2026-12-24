@@ -230,6 +230,132 @@ body > footer a {
     background: #f5f1f3;
 }
 
+.admin-dashboard-page {
+    display: block;
+    min-height: 100vh;
+    padding: 1rem;
+    background: #f5f1f3;
+}
+
+.admin-dashboard-card {
+    width: min(100%, 1100px);
+    margin: 2rem auto;
+}
+
+.admin-dashboard-card h1 {
+    color: #480024;
+}
+
+.admin-dashboard-actions,
+.admin-article-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-dashboard-actions {
+    margin: 1.25rem 0 2rem;
+}
+
+.admin-dashboard-actions a,
+.admin-article-actions > a,
+.admin-action-link {
+    display: inline-block;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #eadfe5;
+    border-radius: 8px;
+    color: #480024;
+    background: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-dashboard-actions .admin-action-link {
+    border-color: #480024;
+    color: #fff;
+    background: #480024;
+}
+
+.admin-article-management h2 {
+    margin: 0 0 1rem;
+    color: #480024;
+}
+
+.admin-article-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.admin-article-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #eadfe5;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.admin-article-info h3 {
+    margin: 0 0 0.5rem;
+    color: #382d33;
+    overflow-wrap: anywhere;
+}
+
+.admin-article-info p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 0;
+    color: #756870;
+    font-size: 0.9rem;
+}
+
+.admin-article-status {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    color: #374151;
+    background: #e5e7eb;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.admin-article-status--published {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.admin-article-status--draft {
+    color: #854d0e;
+    background: #fef3c7;
+}
+
+.admin-article-actions form {
+    margin: 0;
+}
+
+.admin-delete-button {
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #991b1b;
+    background: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-news-current-image {
+    display: block;
+    width: min(100%, 360px);
+    max-height: 220px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
 .admin-news-panel {
     max-width: 800px;
     padding: clamp(1.25rem, 4vw, 2.5rem);
@@ -534,6 +660,11 @@ body > footer .footer-policy-section h4 {
 @media (max-width: 800px) {
     .news-card-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-article-row {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .fan-card-grid {

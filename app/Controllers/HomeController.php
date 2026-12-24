@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Controller;
+use App\Models\News;
 
 class HomeController extends Controller
 {
@@ -12,7 +13,35 @@ class HomeController extends Controller
     }
     public function newsHub(): void
     {
-        $this->render('newsHub');
+        $fallbackImage = '/VNH/public/uploads/pictures/1.jpg';
+        $heroItems = array_map(static function (array $article) use ($fallbackImage): array {
+            $title = (string) ($article['title'] ?? 'Aston Villa News');
+            $image = !empty($article['featured_image'])
+                ? News::imageUrl((string) $article['featured_image'])
+                : $fallbackImage;
+
+            return [
+                'id' => (int) $article['id'],
+                'image' => $image,
+                'thumb' => $image,
+                'href' => '/VNH/news/' . rawurlencode((string) ($article['slug'] ?? '')),
+                'title' => $title,
+                'alt' => $title,
+            ];
+        }, News::latest(10));
+
+        if ($heroItems === []) {
+            $heroItems[] = [
+                'id' => 'latest-news',
+                'image' => $fallbackImage,
+                'thumb' => $fallbackImage,
+                'href' => '/VNH/news',
+                'title' => 'Latest Aston Villa news',
+                'alt' => 'Latest Aston Villa news',
+            ];
+        }
+
+        $this->render('newsHub', ['heroItems' => $heroItems]);
     }
     public function news()
     {
